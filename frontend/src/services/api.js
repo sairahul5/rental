@@ -1,6 +1,7 @@
 const envApiUrl = import.meta.env.VITE_API_URL;
+const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 const isMalformedEnvUrl = !envApiUrl || envApiUrl.includes('://:');
-export const API_BASE_URL = isMalformedEnvUrl
+export const API_BASE_URL = (!isLocalHost || isMalformedEnvUrl)
   ? `${window.location.protocol}//${window.location.hostname}:8080`
   : envApiUrl;
 export const ADMIN_EMAIL = 'sairahuladabala123@gmail.com';
