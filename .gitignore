@@ -14,3 +14,9 @@ logs/
 
 # Environment secrets
 .env
+
+# Terraform state & local plugins
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

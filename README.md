@@ -158,3 +158,12 @@ export JWT_SECRET="<your-32-char-jwt-secret>"
 ```bash
 docker compose up --build
 ```
+
+### Option 4: AWS EC2 Deployment with Terraform (IaC)
+Provisions an AWS EC2 instance, Security Group (`3000`, `8080`, `8761`, `22`), installs Docker & Docker Compose, clones this repository, and launches all services automatically:
+```bash
+cd terraform
+terraform init
+terraform apply -var="jwt_secret=<your-32-char-jwt-secret>"
+```
+Once applied, Terraform outputs `frontend_url`, `api_gateway_url`, and `eureka_dashboard_url`.

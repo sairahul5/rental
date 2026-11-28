@@ -123,7 +123,8 @@ services:
     build:
       context: ./frontend
       args:
-        - VITE_API_URL=http://localhost:8080
+        - VITE_API_URL=${VITE_API_URL:-http://localhost:8080}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID:-}
     container_name: omnistock-frontend
     ports:
       - "3000:80"
