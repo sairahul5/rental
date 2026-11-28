@@ -78,6 +78,7 @@ resource "aws_instance" "omnistock_server" {
   key_name                    = var.key_name != "" ? var.key_name : null
   vpc_security_group_ids      = [aws_security_group.omnistock_sg.id]
   associate_public_ip_address = true
+  user_data_replace_on_change = true
 
   root_block_device {
     volume_size = 30
@@ -100,7 +101,8 @@ resource "aws_instance" "omnistock_server" {
     git clone ${var.repo_url} /opt/omnistock
     cd /opt/omnistock
 
-    PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+    IMDS_TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+    PUBLIC_IP=$(curl -s -H "X-aws-ec2-metadata-token: $${IMDS_TOKEN}" http://169.254.169.254/latest/meta-data/public-ipv4)
     cat <<ENVEOF > .env
     JWT_SECRET=${var.jwt_secret}
     GOOGLE_CLIENT_ID=${var.google_client_id}

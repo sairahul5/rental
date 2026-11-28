@@ -1,4 +1,8 @@
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+const envApiUrl = import.meta.env.VITE_API_URL;
+const isMalformedEnvUrl = !envApiUrl || envApiUrl.includes('://:');
+export const API_BASE_URL = isMalformedEnvUrl
+  ? `${window.location.protocol}//${window.location.hostname}:8080`
+  : envApiUrl;
 export const ADMIN_EMAIL = 'sairahuladabala123@gmail.com';
 
 export function getAuthHeaders(includeContentType = false) {
