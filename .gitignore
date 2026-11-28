@@ -1,0 +1,16 @@
+# Build outputs
+**/target/
+**/dist/
+**/node_modules/
+
+# Logs and local databases
+logs/
+.h2data/
+
+# IDE and OS
+.idea/
+*.iml
+.DS_Store
+
+# Environment secrets
+.env

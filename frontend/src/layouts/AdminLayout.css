@@ -1,0 +1,148 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+/* Sidebar is 240px wide; main wrapper fills the rest */
+.admin-main-wrapper {
+  margin-left: 232px;
+  width: calc(100% - 232px);
+  min-width: 0; /* Critical: prevents overflow of child elements from expanding flex container */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.admin-content {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 52px) clamp(18px, 4vw, 56px);
+  box-sizing: border-box;
+}
+
+.admin-content > * {
+  animation: adminPageIn 420ms ease both;
+}
+
+@keyframes adminPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shared surface language used by every admin page. */
+.admin-content .stat-card,
+.admin-content .inventory-stat-card,
+.admin-content .rental-summary-card,
+.admin-content .report-card,
+.admin-content .recent-rentals-card,
+.admin-content .inventory-card,
+.admin-content .products-card,
+.admin-content .settings-section,
+.admin-content .reports-section,
+.admin-content .customers-table-container,
+.admin-content .rentals-table-container {
+  border: 1px solid var(--black);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--black);
+}
+
+.admin-content .stat-card:hover,
+.admin-content .inventory-stat-card:hover,
+.admin-content .rental-summary-card:hover,
+.admin-content .report-card:hover {
+  border-color: var(--black);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--black);
+}
+
+.admin-content .dashboard-header h1,
+.admin-content .inventory-header h1,
+.admin-content .products-header h1,
+.admin-content .rentals-header h1,
+.admin-content .customers-header h1,
+.admin-content .reports-header h1,
+.admin-content .settings-header h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+
+.admin-content .add-item-btn,
+.admin-content .add-product-btn,
+.admin-content .customers-button,
+.admin-content .save-settings-button {
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-weight: 800;
+}
+
+.admin-content .threshold-btn,
+.admin-content .inventory-filter-btn,
+.admin-content .filter-btn,
+.admin-content .clear-filter-btn {
+  border-radius: 999px;
+}
+
+.admin-content .inventory-search-box,
+.admin-content .search-box,
+.admin-content .form-group input,
+.admin-content .filter-group select {
+  border-radius: 0;
+  border-color: var(--black);
+}
+
+.admin-content .customers-table th,
+.admin-content .customers-table td,
+.admin-content .rentals-table th,
+.admin-content .rentals-table td {
+  padding: 15px 16px;
+}
+
+.admin-content .customers-table tbody tr:hover,
+.admin-content .rentals-table tbody tr:hover {
+  background: var(--gray-100);
+}
+
+/* Hide legacy menu toggle if any */
+.menu-toggle {
+  display: none;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .admin-main-wrapper {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .admin-content {
+    padding: 28px 16px 40px;
+  }
+
+  .admin-content .stat-card,
+  .admin-content .inventory-stat-card,
+  .admin-content .rental-summary-card,
+  .admin-content .report-card,
+  .admin-content .recent-rentals-card,
+  .admin-content .inventory-card,
+  .admin-content .products-card,
+  .admin-content .settings-section,
+  .admin-content .reports-section,
+  .admin-content .customers-table-container,
+  .admin-content .rentals-table-container {
+    box-shadow: 3px 3px 0 var(--black);
+  }
+}

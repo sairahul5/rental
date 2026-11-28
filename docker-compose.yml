@@ -1,0 +1,135 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: omnistock-postgres
+    environment:
+      POSTGRES_USER: omnistock
+      POSTGRES_PASSWORD: omnistock_password
+      POSTGRES_DB: omnistock_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omnistock -d omnistock_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  eureka-server:
+    build:
+      context: ./eureka-server
+    container_name: omnistock-eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8761/actuator/health || exit 0"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build:
+      context: ./backend
+    container_name: omnistock-auth-service
+    ports:
+      - "8084:8084"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/omnistock_db
+      - DB_USERNAME=omnistock
+      - DB_PASSWORD=omnistock_password
+      - DB_DRIVER=org.postgresql.Driver
+      - JWT_SECRET=omnistock-retail-jwt-secret-key-at-least-32-chars-long!
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  product-service:
+    build:
+      context: ./product-service
+    container_name: omnistock-product-service
+    ports:
+      - "8081:8081"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/omnistock_db
+      - DB_USERNAME=omnistock
+      - DB_PASSWORD=omnistock_password
+      - DB_DRIVER=org.postgresql.Driver
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  inventory-service:
+    build:
+      context: ./inventory-service
+    container_name: omnistock-inventory-service
+    ports:
+      - "8082:8082"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/omnistock_db
+      - DB_USERNAME=omnistock
+      - DB_PASSWORD=omnistock_password
+      - DB_DRIVER=org.postgresql.Driver
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  order-service:
+    build:
+      context: ./order-service
+    container_name: omnistock-order-service
+    ports:
+      - "8083:8083"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/omnistock_db
+      - DB_USERNAME=omnistock
+      - DB_PASSWORD=omnistock_password
+      - DB_DRIVER=org.postgresql.Driver
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: omnistock-api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - JWT_SECRET=omnistock-retail-jwt-secret-key-at-least-32-chars-long!
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      - eureka-server
+      - auth-service
+      - product-service
+      - inventory-service
+      - order-service
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=http://localhost:8080
+    container_name: omnistock-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+
+volumes:
+  postgres-data:
+

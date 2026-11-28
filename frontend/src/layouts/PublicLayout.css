@@ -1,0 +1,128 @@
+/* =========================
+   SIDEBAR
+========================= */
+
+.admin-sidebar {
+  width: 80px;
+  height: auto;              /* important */
+  min-height: 0;             /* important */
+
+  margin: 34px 0 0 16px;
+  padding: 18px 8px 14px;
+
+  background: var(--black);
+  border-radius: 16px;
+
+  box-sizing: border-box;
+}
+
+
+/* Logo */
+
+.admin-sidebar h2 {
+  margin: 0 0 24px;
+
+  text-align: center;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 1px;
+
+  color: var(--white);
+}
+
+
+/* Navigation */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+/* Navigation links */
+
+.sidebar-nav a {
+  display: block;
+
+  padding: 8px 4px;
+
+  border-radius: 7px;
+
+  text-align: center;
+
+  color: var(--gray-400);
+  text-decoration: none;
+
+  font-size: 9px;
+  font-weight: 500;
+
+  transition: 0.2s ease;
+}
+
+
+/* Hover */
+
+.sidebar-nav a:hover {
+  background: var(--gray-800);
+  color: var(--white);
+}
+
+
+/* Active page */
+
+.sidebar-nav a.active {
+  background: var(--gray-700);
+  color: var(--white);
+  font-weight: 600;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.admin-content {
+  flex: 1;
+  min-width: 0;
+
+  padding: 62px 72px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: calc(100% - 32px);
+    margin: 16px;
+    padding: 16px;
+  }
+
+  .admin-sidebar h2 {
+    margin-bottom: 16px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .sidebar-nav a {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .admin-content {
+    width: 100%;
+    padding: 30px 20px;
+  }
+}

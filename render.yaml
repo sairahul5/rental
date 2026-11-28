@@ -1,0 +1,184 @@
+services:
+  # -------------------------------------------------------------
+  # 1. API GATEWAY (Public Web Service)
+  # -------------------------------------------------------------
+  - type: web
+    name: omnistock-api-gateway
+    env: docker
+    dockerfilePath: ./api-gateway/Dockerfile
+    dockerContext: ./api-gateway
+    plan: free
+    region: oregon
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: 8085
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://omnistock-eureka-server:8761/eureka/
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx256m -Xms128m"
+
+  # -------------------------------------------------------------
+  # 2. FRONTEND (Static Site - Free & Fast Global CDN)
+  # -------------------------------------------------------------
+  - type: web
+    name: omnistock-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: omnistock-api-gateway
+          property: host
+
+  # -------------------------------------------------------------
+  # 3. SERVICE DISCOVERY (Eureka Server)
+  # -------------------------------------------------------------
+  - type: web
+    name: omnistock-eureka-server
+    env: docker
+    dockerfilePath: ./eureka-server/Dockerfile
+    dockerContext: ./eureka-server
+    plan: free
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 8761
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx256m -Xms128m"
+
+  # -------------------------------------------------------------
+  # 4. AUTH & USER SERVICE (Backend)
+  # -------------------------------------------------------------
+  - type: web
+    name: omnistock-auth-service
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DB_URL
+        value: jdbc:postgresql://omnistock-postgres:5432/omnistock_db
+      - key: DB_USERNAME
+        fromDatabase:
+          name: omnistock-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: omnistock-postgres
+          property: password
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://omnistock-eureka-server:8761/eureka/
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: omnistock-api-gateway
+          envVarKey: JWT_SECRET
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx256m -Xms128m"
+
+  # -------------------------------------------------------------
+  # 5. PRODUCT SERVICE
+  # -------------------------------------------------------------
+  - type: web
+    name: omnistock-product-service
+    env: docker
+    dockerfilePath: ./product-service/Dockerfile
+    dockerContext: ./product-service
+    plan: free
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 8082
+      - key: DB_URL
+        value: jdbc:postgresql://omnistock-postgres:5432/omnistock_db
+      - key: DB_USERNAME
+        fromDatabase:
+          name: omnistock-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: omnistock-postgres
+          property: password
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://omnistock-eureka-server:8761/eureka/
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx256m -Xms128m"
+
+  # -------------------------------------------------------------
+  # 6. INVENTORY SERVICE
+  # -------------------------------------------------------------
+  - type: web
+    name: omnistock-inventory-service
+    env: docker
+    dockerfilePath: ./inventory-service/Dockerfile
+    dockerContext: ./inventory-service
+    plan: free
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 8083
+      - key: DB_URL
+        value: jdbc:postgresql://omnistock-postgres:5432/omnistock_db
+      - key: DB_USERNAME
+        fromDatabase:
+          name: omnistock-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: omnistock-postgres
+          property: password
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://omnistock-eureka-server:8761/eureka/
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx256m -Xms128m"
+
+  # -------------------------------------------------------------
+  # 7. ORDER SERVICE
+  # -------------------------------------------------------------
+  - type: web
+    name: omnistock-order-service
+    env: docker
+    dockerfilePath: ./order-service/Dockerfile
+    dockerContext: ./order-service
+    plan: free
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 8084
+      - key: DB_URL
+        value: jdbc:postgresql://omnistock-postgres:5432/omnistock_db
+      - key: DB_USERNAME
+        fromDatabase:
+          name: omnistock-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: omnistock-postgres
+          property: password
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://omnistock-eureka-server:8761/eureka/
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx256m -Xms128m"
+
+# -------------------------------------------------------------
+# MANAGED POSTGRESQL DATABASE
+# -------------------------------------------------------------
+databases:
+  - name: omnistock-postgres
+    databaseName: omnistock_db
+    user: omnistock
+    plan: free
+    region: oregon

@@ -1,0 +1,144 @@
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --gray-50:  #fafafa;
+  --gray-100: #f4f4f5;
+  --gray-200: #e4e4e7;
+  --gray-300: #d4d4d8;
+  --gray-400: #a1a1aa;
+  --gray-500: #71717a;
+  --gray-600: #52525b;
+  --gray-700: #3f3f46;
+  --gray-800: #27272a;
+  --gray-900: #18181b;
+  --gray-950: #09090b;
+
+  /* ── semantic page layout ── */
+  --bg: #f9f9fb;
+  --text:           var(--gray-950);
+  --text-secondary: var(--gray-500);
+  --text-muted:     var(--gray-400);
+  --border:         var(--gray-200);
+  --border-dark:    var(--gray-300);
+  --card-bg:        var(--white);
+  --input-bg:       var(--white);
+  --input-border:   var(--gray-300);
+
+  /* ── buttons ── */
+  --btn-primary-bg:       var(--black);
+  --btn-primary-text:     var(--white);
+  --btn-primary-hover:    var(--gray-800);
+  --btn-secondary-bg:     var(--white);
+  --btn-secondary-text:   var(--gray-950);
+  --btn-secondary-border: var(--gray-300);
+  --btn-secondary-hover:  var(--gray-100);
+
+  --hover-bg:   var(--gray-100);
+  --focus-ring: var(--black);
+
+  /* ── sidebar ── */
+  --sidebar-bg:     #09090b;
+  --sidebar-text:   var(--gray-400);
+  --sidebar-hover:  var(--gray-900);
+  --sidebar-active: var(--gray-800);
+
+  /* ── monochrome status & badge tokens ── */
+  --badge-active-bg:       var(--black);
+  --badge-active-text:     var(--white);
+  --badge-inactive-bg:     var(--white);
+  --badge-inactive-text:   var(--gray-500);
+  --badge-inactive-border: var(--gray-300);
+
+  --badge-in-stock-bg:     var(--gray-100);
+  --badge-in-stock-text:   var(--gray-950);
+  --badge-in-stock-border: var(--gray-300);
+
+  --badge-low-stock-bg:     var(--gray-900);
+  --badge-low-stock-text:   var(--white);
+  --badge-low-stock-border: var(--gray-900);
+
+  --badge-out-stock-bg:     var(--white);
+  --badge-out-stock-text:   var(--gray-500);
+  --badge-out-stock-border: var(--gray-300);
+
+  --badge-neutral-bg:       var(--gray-100);
+  --badge-neutral-text:     var(--gray-700);
+  --badge-neutral-border:   var(--gray-200);
+
+  /* ── animation tokens ── */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-width: 320px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--black);
+  color: var(--white);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-500);
+}

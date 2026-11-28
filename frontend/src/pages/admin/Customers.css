@@ -1,0 +1,92 @@
+/* ── Customers Page: Strict Monochrome Design System ── */
+
+.customers-page {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.customers-header {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.customers-header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--gray-950);
+}
+
+.customers-header p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--gray-500);
+}
+
+.customers-button {
+  border: 1px solid var(--black);
+  background: var(--black);
+  color: var(--white);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.customers-button:hover {
+  background: var(--gray-800);
+  transform: translateY(-1px);
+}
+
+.customers-table-container {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.customers-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.customers-table th,
+.customers-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 13px;
+  color: var(--gray-800);
+}
+
+.customers-table th {
+  background-color: var(--gray-50);
+  color: var(--gray-600);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.empty-customers {
+  text-align: center;
+  padding: 48px 16px !important;
+  color: var(--gray-500);
+}
+
+@media (max-width: 768px) {
+  .customers-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

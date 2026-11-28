@@ -1,0 +1,133 @@
+/* ── Settings Page: Strict Monochrome Design System ── */
+
+.settings-page {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.settings-header {
+  margin-bottom: 24px;
+}
+
+.settings-header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--gray-950);
+}
+
+.settings-header p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--gray-500);
+}
+
+.settings-container {
+  max-width: 800px;
+}
+
+.settings-section {
+  margin-bottom: 20px;
+  padding: 20px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.settings-section h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gray-950);
+}
+
+.settings-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.form-group input {
+  padding: 8px 12px;
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--gray-900);
+  background: var(--white);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.form-group input:focus {
+  border-color: var(--black);
+}
+
+.settings-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.settings-option:last-child {
+  border-bottom: none;
+}
+
+.settings-option h3 {
+  margin: 0 0 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gray-950);
+}
+
+.settings-option p {
+  margin: 0;
+  color: var(--gray-500);
+  font-size: 12.5px;
+}
+
+.settings-option input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--black);
+}
+
+.save-settings-button {
+  padding: 9px 20px;
+  border: 1px solid var(--black);
+  border-radius: 8px;
+  background-color: var(--black);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.save-settings-button:hover {
+  background-color: var(--gray-800);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .settings-form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,96 @@
+/* ── Admin Rentals Page: Strict Monochrome Design System ── */
+
+.admin-rentals-page {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.rentals-header {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rentals-header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--gray-950);
+}
+
+.rentals-header p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--gray-500);
+}
+
+.rentals-table-container {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rentals-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rentals-table th,
+.rentals-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 13px;
+  color: var(--gray-800);
+}
+
+.rentals-table th {
+  background-color: var(--gray-50);
+  color: var(--gray-600);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.empty-rentals {
+  text-align: center;
+  padding: 48px 16px !important;
+  color: var(--gray-500);
+}
+
+
+.rentals-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.rental-summary-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e7;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rental-summary-card span {
+  font-size: 14px;
+  color: #73737d;
+}
+
+.rental-summary-card strong {
+  font-size: 28px;
+  font-weight: 600;
+  color: #17171a;
+}
