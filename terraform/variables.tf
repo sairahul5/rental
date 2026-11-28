@@ -1,7 +1,7 @@
 variable "aws_region" {
-  description = "AWS region to deploy OmniStock"
+  description = "AWS region to deploy OmniStock (us-east-1 for AWS Academy Learner Lab)"
   type        = string
-  default     = "ap-south-1"
+  default     = "us-east-1"
 }
 
 variable "instance_type" {
