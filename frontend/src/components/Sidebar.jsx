@@ -16,10 +16,10 @@ function Sidebar({ isOpen, onClose }) {
         {/* Top brand header */}
         <div className="sidebar-header">
           <div className="logo">
-            <div className="logo-badge">OR</div>
+            <div className="logo-badge" style={{ background: "linear-gradient(135deg, #4f46e5, #818cf8)", color: "#fff", borderRadius: "10px" }}>OS</div>
             <div className="logo-text">
               <span className="logo-title">OMNI</span>
-              <span className="logo-sub">RENTALS</span>
+              <span className="logo-sub">STOCK</span>
             </div>
           </div>
 
@@ -48,6 +48,11 @@ function Sidebar({ isOpen, onClose }) {
           <NavLink to="/admin/rentals" onClick={onClose} className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}>
             <span className="material-symbols-rounded nav-icon" aria-hidden="true">home_work</span>
             <span>Rentals</span>
+          </NavLink>
+
+          <NavLink to="/admin/orders" onClick={onClose} className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}>
+            <span className="material-symbols-rounded nav-icon" aria-hidden="true">local_shipping</span>
+            <span>Warehouses &amp; Orders</span>
           </NavLink>
 
           <NavLink to="/admin/customers" onClick={onClose} className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}>

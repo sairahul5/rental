@@ -1,4 +1,5 @@
 export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+export const ADMIN_EMAIL = 'sairahuladabala123@gmail.com';
 
 export function getAuthHeaders(includeContentType = false) {
   const headers = {};
@@ -10,6 +11,25 @@ export function getAuthHeaders(includeContentType = false) {
     headers.Authorization = `Bearer ${token}`;
   }
   return headers;
+}
+
+export function getCurrentUser() {
+  try {
+    const raw = localStorage.getItem('user');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function isAuthorizedAdmin() {
+  const token = localStorage.getItem('auth_token');
+  const user = getCurrentUser();
+  if (!token || !user) return false;
+  return (
+    String(user.role || '').toUpperCase() === 'ADMIN' &&
+    String(user.email || '').toLowerCase() === ADMIN_EMAIL
+  );
 }
 
 export async function logoutSession() {

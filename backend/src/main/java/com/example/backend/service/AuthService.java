@@ -19,6 +19,10 @@ import com.example.backend.security.JwtService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.JwtException;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,6 +42,8 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final long refreshExpiration;
+    private final String googleClientId;
+    private volatile JwtDecoder googleJwtDecoder;
 
     public AuthService(
             AccountRepository accountRepository,
@@ -45,7 +51,8 @@ public class AuthService {
             RefreshTokenRepository refreshTokenRepository,
             PasswordEncoder passwordEncoder,
             JwtService jwtService,
-            @Value("${jwt.refresh-expiration}") long refreshExpiration
+            @Value("${jwt.refresh-expiration}") long refreshExpiration,
+            @Value("${google.client-id:}") String googleClientId
     ) {
         this.accountRepository = accountRepository;
         this.customerRepository = customerRepository;
@@ -53,6 +60,7 @@ public class AuthService {
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.refreshExpiration = refreshExpiration;
+        this.googleClientId = googleClientId != null ? googleClientId.trim() : "";
     }
 
     @Transactional
@@ -89,6 +97,72 @@ public class AuthService {
         account.setLastLoginAt(LocalDateTime.now());
         accountRepository.save(account);
         return issueTokens(account);
+    }
+
+    @Transactional
+    public AuthResult loginWithGoogle(String credential) {
+        if (credential == null || credential.isBlank()) {
+            throw new BadCredentialsException("Google ID token is required");
+        }
+
+        Jwt googleJwt = verifyGoogleToken(credential);
+        String email = normalizeEmail(googleJwt.getClaimAsString("email"));
+        if (email.isBlank()) {
+            throw new BadCredentialsException("Google account email is missing");
+        }
+
+        String fullName = googleJwt.getClaimAsString("name");
+        if (fullName == null || fullName.isBlank()) {
+            fullName = email.substring(0, email.indexOf('@'));
+        }
+
+        final String resolvedName = fullName.trim();
+        final AccountRole assignedRole = "sairahuladabala123@gmail.com".equalsIgnoreCase(email)
+                ? AccountRole.ADMIN
+                : AccountRole.CUSTOMER;
+
+        Account account = accountRepository.findByEmailIgnoreCase(email).orElseGet(() -> {
+            Account created = new Account();
+            created.setEmail(email);
+            created.setFullName(resolvedName);
+            created.setPasswordHash(passwordEncoder.encode(UUID.randomUUID().toString()));
+            created.setRole(assignedRole);
+            created.setStatus(AccountStatus.ACTIVE);
+            Account saved = accountRepository.save(created);
+            linkCustomerProfile(saved);
+            return saved;
+        });
+
+        account.setRole(assignedRole);
+
+        if (account.getStatus() != AccountStatus.ACTIVE) {
+            throw new BadCredentialsException("Account is not active");
+        }
+
+        account.setLastLoginAt(LocalDateTime.now());
+        accountRepository.save(account);
+        return issueTokens(account);
+    }
+
+    private Jwt verifyGoogleToken(String credential) {
+        try {
+            if (googleJwtDecoder == null) {
+                googleJwtDecoder = NimbusJwtDecoder
+                        .withJwkSetUri("https://www.googleapis.com/oauth2/v3/certs")
+                        .build();
+            }
+            Jwt jwt = googleJwtDecoder.decode(credential);
+            String issuer = jwt.getIssuer() != null ? jwt.getIssuer().toString() : "";
+            if (!"https://accounts.google.com".equals(issuer) && !"accounts.google.com".equals(issuer)) {
+                throw new BadCredentialsException("Invalid Google token issuer");
+            }
+            if (!googleClientId.isBlank() && (jwt.getAudience() == null || !jwt.getAudience().contains(googleClientId))) {
+                throw new BadCredentialsException("Google token audience mismatch");
+            }
+            return jwt;
+        } catch (JwtException ex) {
+            throw new BadCredentialsException("Invalid or expired Google ID token");
+        }
     }
 
     @Transactional

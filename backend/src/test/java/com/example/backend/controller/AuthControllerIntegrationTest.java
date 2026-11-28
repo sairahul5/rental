@@ -105,7 +105,7 @@ class AuthControllerIntegrationTest {
     void testDefaultAdminLoginHasAdminRole() throws Exception {
         String adminLogin = """
                 {
-                  "email": "admin@omnistock.com",
+                  "email": "sairahuladabala123@gmail.com",
                   "password": "Admin@123"
                 }
                 """;
@@ -118,5 +118,13 @@ class AuthControllerIntegrationTest {
         JsonNode json = objectMapper.readTree(result.getResponse().getContentAsString());
         assertThat(json.get("accessToken").asText()).isNotBlank();
         assertThat(json.get("user").get("role").asText()).isEqualTo("ADMIN");
+    }
+
+    @Test
+    void testGoogleOAuthEndpointRejectsEmptyTokenWith401() throws Exception {
+        mockMvc.perform(post("/api/auth/google")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"credential\":\"\"}"))
+                .andExpect(status().isUnauthorized());
     }
 }

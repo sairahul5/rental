@@ -13,6 +13,7 @@ import Dashboard from "../pages/admin/Dashboard";
 import Products from "../pages/admin/Products";
 import Inventory from "../pages/admin/Inventory";
 import AdminRentals from "../pages/admin/Rentals";
+import Orders from "../pages/admin/Orders";
 import Customers from "../pages/admin/Customers";
 import Reports from "../pages/admin/Reports";
 import Settings from "../pages/admin/Settings";
@@ -37,6 +38,7 @@ function AppRoutes() {
         <Route path="products" element={<Products />} />
         <Route path="inventory" element={<Inventory />} />
         <Route path="rentals" element={<AdminRentals />} />
+        <Route path="orders" element={<Orders />} />
         <Route path="customers" element={<Customers />} />
         <Route path="reports" element={<Reports />} />
         <Route path="settings" element={<Settings />} />

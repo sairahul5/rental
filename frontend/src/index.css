@@ -1,21 +1,24 @@
 :root {
-  --black: #000000;
+  --black: #0f172a;
   --white: #ffffff;
-  --gray-50:  #fafafa;
-  --gray-100: #f4f4f5;
-  --gray-200: #e4e4e7;
-  --gray-300: #d4d4d8;
-  --gray-400: #a1a1aa;
-  --gray-500: #71717a;
-  --gray-600: #52525b;
-  --gray-700: #3f3f46;
-  --gray-800: #27272a;
-  --gray-900: #18181b;
-  --gray-950: #09090b;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --gray-50:  #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+  --gray-950: #020617;
 
   /* ── semantic page layout ── */
-  --bg: #f9f9fb;
-  --text:           var(--gray-950);
+  --bg: #f1f5f9;
+  --text:           var(--gray-900);
   --text-secondary: var(--gray-500);
   --text-muted:     var(--gray-400);
   --border:         var(--gray-200);
@@ -25,39 +28,39 @@
   --input-border:   var(--gray-300);
 
   /* ── buttons ── */
-  --btn-primary-bg:       var(--black);
+  --btn-primary-bg:       var(--primary);
   --btn-primary-text:     var(--white);
-  --btn-primary-hover:    var(--gray-800);
+  --btn-primary-hover:    var(--primary-hover);
   --btn-secondary-bg:     var(--white);
-  --btn-secondary-text:   var(--gray-950);
+  --btn-secondary-text:   var(--gray-800);
   --btn-secondary-border: var(--gray-300);
   --btn-secondary-hover:  var(--gray-100);
 
   --hover-bg:   var(--gray-100);
-  --focus-ring: var(--black);
+  --focus-ring: var(--primary);
 
   /* ── sidebar ── */
-  --sidebar-bg:     #09090b;
-  --sidebar-text:   var(--gray-400);
-  --sidebar-hover:  var(--gray-900);
-  --sidebar-active: var(--gray-800);
+  --sidebar-bg:     #0f172a;
+  --sidebar-text:   #94a3b8;
+  --sidebar-hover:  #1e293b;
+  --sidebar-active: #4f46e5;
 
-  /* ── monochrome status & badge tokens ── */
-  --badge-active-bg:       var(--black);
-  --badge-active-text:     var(--white);
-  --badge-inactive-bg:     var(--white);
-  --badge-inactive-text:   var(--gray-500);
-  --badge-inactive-border: var(--gray-300);
+  /* ── modern semantic status & badge tokens ── */
+  --badge-active-bg:       #dcfce7;
+  --badge-active-text:     #166534;
+  --badge-inactive-bg:     #f1f5f9;
+  --badge-inactive-text:   #475569;
+  --badge-inactive-border: #cbd5e1;
 
-  --badge-in-stock-bg:     var(--gray-100);
-  --badge-in-stock-text:   var(--gray-950);
-  --badge-in-stock-border: var(--gray-300);
+  --badge-in-stock-bg:     #dcfce7;
+  --badge-in-stock-text:   #166534;
+  --badge-in-stock-border: #bbf7d0;
 
-  --badge-low-stock-bg:     var(--gray-900);
-  --badge-low-stock-text:   var(--white);
-  --badge-low-stock-border: var(--gray-900);
+  --badge-low-stock-bg:     #fef3c7;
+  --badge-low-stock-text:   #92400e;
+  --badge-low-stock-border: #fde68a;
 
-  --badge-out-stock-bg:     var(--white);
+  --badge-out-stock-bg:     #fee2e2;
   --badge-out-stock-text:   var(--gray-500);
   --badge-out-stock-border: var(--gray-300);
 

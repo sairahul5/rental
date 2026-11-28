@@ -2,6 +2,7 @@ package com.example.backend.controller;
 
 import com.example.backend.dto.auth.AuthResponse;
 import com.example.backend.dto.auth.AuthResult;
+import com.example.backend.dto.auth.GoogleLoginRequest;
 import com.example.backend.dto.auth.LoginRequest;
 import com.example.backend.dto.auth.RegisterRequest;
 import com.example.backend.dto.auth.UserResponse;
@@ -51,6 +52,11 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
         return withRefreshCookie(authService.login(request));
+    }
+
+    @PostMapping("/google")
+    public ResponseEntity<AuthResponse> googleLogin(@RequestBody GoogleLoginRequest request) {
+        return withRefreshCookie(authService.loginWithGoogle(request.credential()));
     }
 
     @PostMapping("/refresh")
