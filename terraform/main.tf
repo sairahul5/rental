@@ -88,6 +88,12 @@ resource "aws_instance" "omnistock_server" {
   user_data = <<-EOF
     #!/bin/bash
     set -e
+    fallocate -l 2G /swapfile
+    chmod 600 /swapfile
+    mkswap /swapfile
+    swapon /swapfile
+    echo '/swapfile none swap sw 0 0' >> /etc/fstab
+
     dnf update -y
     dnf install -y docker git
     systemctl enable --now docker
